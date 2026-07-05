@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { getMyUrls } from "../services/urlService";
+import Button from "../components/Button";
 
 function Dashboard() {
   const [urls, setUrls] = useState([]);
+  const [copied, setCopied] =useState("");
 
   async function fetchUrls() {
     try {
@@ -18,6 +20,13 @@ function Dashboard() {
   useEffect(() => {
     fetchUrls();
   }, []);
+  function handleCopy(shortUrl){
+    navigator.clipboard.writeText(shortUrl);
+    setCopied(shortUrl)
+    setTimeout(() =>{
+      setCopied("");
+    },2000);
+  }
 
   return (
   <div>
@@ -41,6 +50,9 @@ function Dashboard() {
   </a>
 </p>
         <p>Clicks: {url.clicks}</p>
+        <Button onClick={() => handleCopy(url.shortUrl)}>
+          {copied == url.shortUrl ? "Copied!":"Copy"}
+        </Button>
 
       </div>
     ))}
