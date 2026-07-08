@@ -42,8 +42,10 @@ const createShortUrl = async (req, res) => {
         shortUrl,
         user: req.user.userId
     })
+   
 
-    await newUrl.save()
+    await newUrl.save();
+   
 
     res.status(201).json({
         shortUrl,

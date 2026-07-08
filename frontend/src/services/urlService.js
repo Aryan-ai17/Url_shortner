@@ -39,3 +39,22 @@ export async function getMyUrls() {
     throw error;
   }
 }
+export async function deleteUrl(shortCode) {
+  try {
+    const token = localStorage.getItem("token");
+
+    const response = await axios.delete(
+      `${API_URL}/${shortCode}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    return response.data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+}

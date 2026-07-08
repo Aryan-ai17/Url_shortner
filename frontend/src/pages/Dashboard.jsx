@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getMyUrls } from "../services/urlService";
+import { getMyUrls,deleteUrl } from "../services/urlService";
 import Button from "../components/Button";
 
 function Dashboard() {
@@ -27,6 +27,22 @@ function Dashboard() {
       setCopied("");
     },2000);
   }
+  async function handleDelete(shortCode) {
+    if (!window.confirm("Are you sure you want to delete this URL?")) {
+    return;
+  }
+  try {
+    await deleteUrl(shortCode);
+    setUrls((prevUrls) =>
+      prevUrls.filter((url) => url.shortCode !== shortCode)
+    );
+
+
+    console.log("Deleted");
+  } catch (error) {
+    console.error(error);
+  }
+}
 
   return (
   <div>
@@ -52,6 +68,9 @@ function Dashboard() {
         <p>Clicks: {url.clicks}</p>
         <Button onClick={() => handleCopy(url.shortUrl)}>
           {copied == url.shortUrl ? "Copied!":"Copy"}
+        </Button>
+        <Button onClick={() => handleDelete(url.shortCode)}>
+         Delete
         </Button>
 
       </div>
