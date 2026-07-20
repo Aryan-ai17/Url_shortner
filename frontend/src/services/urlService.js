@@ -58,3 +58,26 @@ export async function deleteUrl(shortCode) {
     throw error;
   }
 }
+export async function updateUrl(shortCode,originalUrl) {
+  try {
+    const token = localStorage.getItem("token");
+
+    const response = await axios.patch(
+      `${API_URL}/${shortCode}`,
+      {
+        originalUrl,
+      },
+     
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    return response.data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+}
